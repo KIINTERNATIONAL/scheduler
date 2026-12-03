@@ -458,7 +458,9 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 .igcap.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .igmore{border:0;background:none;color:var(--sub);font-size:13px;padding:4px 14px 0;text-align:left}
 .igcm{padding:6px 0 10px}
-.igr{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;padding:3px 30px 3px 14px;font-size:13.5px;line-height:1.5}
+.igcm.has{border-top:1px solid var(--line);margin-top:12px;padding-top:9px}   /* 캡션(본문)과 댓글 사이 얇은 줄 */
+.igcm.has .igmore{padding-top:0}
+.igr{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;padding:3px 30px 3px 14px;font-size:13px;line-height:1.5}
 .igr b{font-weight:700}
 .igr .tx{white-space:pre-wrap;word-break:break-word}
 .igr small{font-size:11px;color:var(--sub)}
@@ -1851,7 +1853,7 @@ function igMedia(p){
   return wrap;
 }
 function igComments(p){
-  var box=h('div',{class:'igcm'}),list=comForPost(p),open=box;
+  var list=comForPost(p),box=h('div',{class:'igcm'+(list.length?' has':'')});
   var rows=h('div',{});
   function row(c){
     var me=c.by===meKey();
