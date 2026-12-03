@@ -427,6 +427,74 @@ button,select{font:inherit;color:inherit;cursor:pointer}
   .wr .wp{width:80px;height:80px}
   .dhd .big{font-size:36px}
 }
+
+/* 해리코지 피드 (인스타 스타일) */
+.igfeed{max-width:480px;width:100%;margin:0 auto}
+.ig{border:1px solid var(--line2);border-radius:10px;margin:0 0 18px;background:var(--paper);overflow:hidden;scroll-margin-top:12px}
+.igh{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.igh .sp{flex:1}
+.av{width:32px;height:32px;border-radius:50%;background:var(--shc);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.av.me{background:var(--ink);color:var(--acc-ink)}
+.igin .av{width:26px;height:26px;font-size:11px}
+.ign2{display:flex;flex-direction:column;line-height:1.25}
+.ign2 b{font-size:13.5px}
+.ign2 small{font-size:11.5px;color:var(--sub)}
+.igm{position:relative;background:#000}
+.igt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.igt::-webkit-scrollbar{display:none}
+.igs{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/5;background:var(--hover)}
+.igs img{width:100%;height:100%;object-fit:cover;display:block}
+.igc{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:10px;font-size:11px;padding:1px 8px}
+.ign{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#111;font-size:18px;line-height:1;padding:0;opacity:0;transition:opacity .15s}
+.igm:hover .ign{opacity:1}
+.ign.l{left:8px}.ign.r{right:8px}
+@media (hover:none){.ign{display:none}}
+.igd{display:flex;justify-content:center;gap:4px;padding:8px 0 0}
+.igd i{width:6px;height:6px;border-radius:50%;background:var(--line2)}
+.igd i.on{background:var(--shc)}
+.igcap{padding:8px 14px 0;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.igcap b{font-weight:700}
+.igcap.big{font-size:15.5px;padding-top:2px}
+.igcap.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.igmore{border:0;background:none;color:var(--sub);font-size:13px;padding:4px 14px 0;text-align:left}
+.igcm{padding:6px 0 10px}
+.igr{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;padding:3px 30px 3px 14px;font-size:13.5px;line-height:1.5}
+.igr b{font-weight:700}
+.igr .tx{white-space:pre-wrap;word-break:break-word}
+.igr small{font-size:11px;color:var(--sub)}
+.igr .cmx{top:3px;right:8px}
+.igin{display:flex;align-items:center;gap:8px;padding:8px 12px 0;border-top:1px solid var(--line);margin-top:8px}
+.igin input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);padding:8px 0;font:inherit;font-size:13.5px}
+.igin input:focus{outline:none}
+.igpost{border:0;background:none;color:var(--shc);font-weight:700;font-size:13px;padding:4px}
+.igload{display:block;margin:4px auto 20px}
+.igpro{margin-bottom:12px}
+.igpt{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1.5px solid var(--ink)}
+.igpt .tt{font-size:24px;font-weight:700}
+.igpt .sp{flex:1}
+.igst{display:flex;gap:26px;padding:12px 2px 4px}
+.igst div{display:flex;flex-direction:column}
+.igst b{font-size:18px;line-height:1.2}
+.igst span{font-size:11.5px;color:var(--sub)}
+.iggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.igtile{position:relative;aspect-ratio:1;border:0;padding:0;background:var(--hover);overflow:hidden;cursor:pointer}
+.igtile img{width:100%;height:100%;object-fit:cover;display:block}
+.igtile .igtt{position:absolute;inset:24px 8px 8px;font-size:11.5px;line-height:1.45;color:var(--ink);text-align:left;overflow:hidden}
+.igtile .pcnt{position:absolute;right:4px;bottom:4px;min-width:15px;height:15px;padding:0 3px;border-radius:3px;background:rgba(255,255,255,.92);color:#111;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.igtw{position:absolute;left:4px;top:4px;min-width:15px;height:15px;border-radius:8px;background:var(--shc);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 3px}
+.igtw.me{background:var(--ink);color:var(--acc-ink)}
+.igtab{display:flex;border-bottom:1px solid var(--line);margin:0 -14px 12px}
+.igtab button{flex:1;border:0;background:none;padding:10px 0;font-size:12.5px;color:var(--sub);border-bottom:2px solid transparent}
+.igtab button.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
+#cdDateRow{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+#cdDateRow label{font-size:10.5px;letter-spacing:.14em;color:var(--sub)}
+#cdDate{border:1px solid var(--line2);border-radius:6px;background:transparent;color:var(--ink);padding:5px 8px;font:inherit;-webkit-appearance:none;appearance:none}
+@media (max-width:999px){
+  .igpro.compact .igpt .tt{font-size:22px}
+  .ig{border-left:0;border-right:0;border-radius:0;margin:0 -14px 14px}
+  .igfeed{max-width:none}
+  .igin input{font-size:15px !important}
+}
 /*CYCLE*/
 .cyb{position:absolute;left:0;right:0;top:0;height:3px;pointer-events:none;z-index:3}
 .cyb.p{background:#e8618c}
@@ -623,6 +691,7 @@ button,select{font:inherit;color:inherit;cursor:pointer}
         <b id="eTitle"></b>
         <button class="btn danger" id="eDel">삭제</button>
       </div>
+      <div id="cdDateRow" hidden><label>날짜</label><input type="date" id="cdDate"></div>
       <div class="plbl">DIARY</div>
       <textarea id="dTxt" class="lined" placeholder="오늘 하루는 어땠나요?"></textarea>
       <div class="dph" id="dPh"></div>
@@ -1359,6 +1428,7 @@ function evvBind(){
   $('#tdvSave').onclick=tdvSave;$('#tdvDel').onclick=tdvDelete;
   $('#tdvIn').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing)tdvSave()});
   locBind();
+  cdDateBind();
 }
 
 /* ---------- 하루 (일정 · 할 일 · 메모) ---------- */
@@ -1542,7 +1612,7 @@ function weekRow(d,td){
   var mm=S.memos.filter(function(m){return m.d===d&&(m.t||'').trim()});
   if(mm.length){any=true;c.appendChild(h('div',{class:'wmemo'},'메모 · '+mm[mm.length-1].t.trim().split('\n')[0]+(mm.length>1?' 외 '+(mm.length-1)+'개':'')))}
   if(de&&(de.t||'').trim()){any=true;c.appendChild(h('div',{class:'wtx'},de.t.trim()))}
-  var cpw=coupleOn(d);if(cpw.length){any=true;var f0=cpw.filter(function(p){return (p.t||'').trim()})[0];c.appendChild(h('div',{class:'wtx p'},'해리코지 · '+cpw.map(function(p){return SH_NAMES[p.by]||''}).join(', ')+(f0?' — '+f0.t.trim():'')))}
+  var cpw=coupleOn(d);if(cpw.length){any=true;var f0=cpw.filter(function(p){return (p.t||'').trim()})[0];c.appendChild(h('div',{class:'wtx p',title:'해리코지에서 보기',onclick:function(ev){ev.stopPropagation();igFocus=d;igMode='feed';setTab('couple')}},'해리코지 · '+cpw.map(function(p){return SH_NAMES[p.by]||''}).join(', ')+(f0?' — '+f0.t.trim():'')))}
   if(!any)c.appendChild(h('div',{class:'wempty'},'—'));
   row.appendChild(c);
   return row;
@@ -1602,7 +1672,7 @@ function render(){
   var wide=isWide(),L=$('#pL'),R=$('#pR');
   [].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b.getAttribute('data-t')===tab)});
   var sL=L.scrollTop,sR=R.scrollTop,sW=window.scrollY;
-  $('#spread').style.setProperty('--sp',(tab==='month'||tab==='diary'||tab==='couple')?'61%':'50%');   // 달력 탭은 왼쪽(달력) 페이지를 더 넓게
+  $('#spread').style.setProperty('--sp',(tab==='month'||tab==='diary')?'61%':'50%');   // 달력 탭은 왼쪽(달력) 페이지를 더 넓게
   L.textContent='';R.textContent='';
   var A=L,B=wide?R:L;
   if(tab==='month'){
@@ -1639,9 +1709,7 @@ function render(){
       A.appendChild(notesList());
     }
   }else if(tab==='couple'){
-    A.appendChild(monthBlock('ph',{weekNo:wide,couple:true},'해리코지'));
-    if(!wide)B.appendChild(h('div',{style:'height:20px'}));
-    B.appendChild(coupleDay(sel));
+    renderCouple(A,B,wide);
   }else if(tab==='diary'){
     A.appendChild(monthBlock('ph',{weekNo:wide},'DIARY'));
     if(wide)B.appendChild(diaryPanel(sel));
@@ -1651,7 +1719,8 @@ function render(){
   if(keepScroll){L.scrollTop=sL;R.scrollTop=sR;if(!wide)window.scrollTo(0,sW)}
   else{L.scrollTop=0;R.scrollTop=0;window.scrollTo(0,0)}
   keepScroll=true;
-  if(refocus){var f=document.querySelector(refocus);refocus=null;if(f)f.focus()}
+  if(refocus){var f=document.querySelector(refocus);refocus=null;if(f)f.focus({preventScroll:true})}
+  if(tab==='couple')igScrollTo();
 }
 
 /* ---------- 커플 다이어리: 공유한 다이어리를 상대 앱에서 같이 보기 ---------- */
@@ -1704,56 +1773,20 @@ async function shPhotoDown(b,dia){   // 상대가 공유한 사진 받아 두기
   return ch;
 }
 
-/* ---------- 다이어리 댓글 ---------- */
-/* S.dcom: 내가 쓴 댓글 {id, owner:누구 다이어리('siyun'|'harry'), date, t, by:나, u} — 내 기기끼리 동기화되고, 공유 상자로 상대에게도 감 */
-function comFor(owner,date){
-  var mine=(S.dcom||[]).filter(function(c){return c.owner===owner&&c.date===date});
-  var theirs=((sh.cache&&sh.cache.comments)||[]).filter(function(c){return c.owner===owner&&c.date===date});
-  return mine.concat(theirs).sort(function(a,b){return (a.u||0)-(b.u||0)});
-}
+/* ---------- 해리코지 다이어리 (인스타 피드처럼 둘이 같이 쓰는 공유 다이어리) ---------- */
+/* S.cdiary: 내가 올린 게시물 {id:'cd-…', date, t, photos, c:처음 올린 시각, u} — 내 기기끼리 동기화, 공유 상자로 상대에게 감.
+   상대 게시물은 sh.cache.diary(읽기 전용). 하루에 여러 개 올려도 됨.
+   S.dcom: 내가 쓴 댓글 {id, pid:게시물 id, owner:게시물 쓴 사람, date, t, by:나, u} */
+var dKind='me',cdCur=null,igMode='feed',igLimit=12,igFocus=null;
+function meKey(){return sh.me||'siyun'}
 function comTime(u){var d=new Date(u);return (d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function refreshDiaryView(){if($('#diaryOv').classList.contains('open')&&dMode==='view')renderView()}
-function commentThread(owner,date){
-  var box=h('div',{class:'cmt'}),list=comFor(owner,date);
-  box.appendChild(h('div',{class:'cmh'},'댓글'+(list.length?' '+list.length:'')));
-  list.forEach(function(c){
-    var me=c.by===meKey();
-    var row=h('div',{class:'cmr'+(me?' me':'')},
-      h('div',{class:'cmm'},h('b',{},SH_NAMES[c.by]||''),h('small',{},comTime(c.u||0))),
-      h('div',{class:'cmt-t'},c.t));
-    if(me){
-      var del=h('button',{class:'cmx',title:'댓글 삭제','aria-label':'댓글 삭제'},'✕');
-      del.addEventListener('click',function(){
-        if(!confirm('이 댓글을 지울까요?'))return;
-        S.dcom=(S.dcom||[]).filter(function(x){return x.id!==c.id});S.tomb[c.id]=Date.now();
-        touch();render();refreshDiaryView();
-      });
-      row.appendChild(del);
-    }
-    box.appendChild(row);
-  });
-  if(true){
-    var inp=h('input',{type:'text',placeholder:'댓글 달기',maxlength:'300',enterkeyhint:'send'});
-    var send=function(){
-      var v=inp.value.trim();if(!v)return;
-      (S.dcom=S.dcom||[]).push({id:'c-'+uid(),owner:owner,date:date,t:v,by:meKey(),u:Date.now()});
-      inp.value='';touch();render();refreshDiaryView();
-    };
-    inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();send()}});
-    box.appendChild(h('div',{class:'cmin'},inp,h('button',{class:'btn',type:'button',onclick:send},'등록')));
-  }
-  return box;
-}
-
-/* ---------- 해리코지 다이어리 (둘이 같이 쓰는 공유 다이어리) ---------- */
-/* S.cdiary: 내가 쓴 글 {id:'cd-날짜', date, t, photos, u} — 내 기기끼리 동기화, 공유 상자로 상대에게 감. 상대 글은 sh.cache.diary(읽기 전용) */
-var dKind='me';
-function meKey(){return sh.me||'siyun'}
-function cdEntry(date){var l=S.cdiary||[];for(var i=0;i<l.length;i++)if(l[i].date===date)return l[i];return null}
-function cdSet(date,patch){
-  var e=cdEntry(date),now=Date.now();
-  var n=e?JSON.parse(JSON.stringify(e)):{id:'cd-'+date,date:date,t:'',photos:[],u:0};
+function cdById(id){var l=S.cdiary||[];for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null}
+function cdSetById(id,patch){
+  var e=cdById(id),now=Date.now();
+  var n=e?JSON.parse(JSON.stringify(e)):{id:id,date:dDate,t:'',photos:[],c:now,u:0};
   for(var k in patch)n[k]=patch[k];
+  if(!n.c)n.c=n.u||now;
   n.u=now;
   var empty=!(n.t||'').trim()&&!(n.photos||[]).length;
   S.cdiary=(S.cdiary||[]).filter(function(x){return x.id!==n.id});
@@ -1761,44 +1794,175 @@ function cdSet(date,patch){
   else S.cdiary.push(n);
   touch();render();
 }
-function dGet(date){return dKind==='couple'?cdEntry(date):dEntry(date)}
-function dPut(date,patch){if(dKind==='couple'){delete patch.s;cdSet(date,patch)}else diarySet(date,patch)}
-function openCoupleEdit(date){dKind='couple';dDate=date||todayS();$('#diaryOv').classList.add('open');showEdit()}
-function coupleOn(d){   // 그날 해리코지 다이어리 글 (내 글 먼저)
-  var out=[],m=cdEntry(d),o=shDiary(d);
-  if(m)out.push({by:meKey(),mine:true,t:m.t,photos:m.photos||[],u:m.u,key:function(id){return id}});
-  if(o)out.push({by:shOther()||'harry',mine:false,t:o.t,photos:o.photos||[],u:o.u,key:function(id){return 'sp-'+id}});
-  return out;
+function dGet(date){return dKind==='couple'?cdById(cdCur):dEntry(date)}
+function dPut(date,patch){if(dKind==='couple'){delete patch.s;cdSetById(cdCur,patch)}else diarySet(date,patch)}
+function openCoupleEdit(id){var e=cdById(id);if(!e)return;dKind='couple';cdCur=id;dDate=e.date;$('#diaryOv').classList.add('open');showEdit()}
+function openCoupleNew(date){dKind='couple';cdCur='cd-'+uid();dDate=date||todayS();$('#diaryOv').classList.add('open');showEdit()}
+function cdDateUI(){   // 쓰기 화면: 해리코지 글이면 날짜 고르는 칸 보이기
+  var row=$('#cdDateRow');if(!row)return;
+  row.hidden=dKind!=='couple';
+  if(dKind==='couple')$('#cdDate').value=dDate;
 }
-function couplePost(p,d){
-  var card=h('div',{class:'cpost'+(p.mine?' me':'')});
-  card.appendChild(h('div',{class:'cph'},h('b',{},SH_NAMES[p.by]||''),h('small',{},p.u?comTime(p.u):'')));
-  var ph=p.photos||[];
-  if(ph.length){
-    var g=h('div',{class:'pph'+(ph.length===1?' one':'')});
-    ph.forEach(function(id){
-      var k=p.key(id),img=h('img',{alt:''});setThumb(k,img);
-      img.addEventListener('click',function(){if(thumbUrl[k])openBig(thumbUrl[k])});
-      g.appendChild(img);
-    });
-    card.appendChild(g);
+function cdDateBind(){
+  $('#cdDate').addEventListener('change',function(){
+    var v=$('#cdDate').value;if(!v)return;
+    flushDiary();dDate=v;
+    if(cdById(cdCur))cdSetById(cdCur,{date:v});
+    $('#eTitle').textContent='해리코지 · '+dateLabel(dDate);
+  });
+}
+function allPosts(){   // 둘의 게시물 전부 (최신 날짜 → 같은 날은 나중에 올린 것 먼저)
+  var out=[];
+  (S.cdiary||[]).forEach(function(x){if((x.t||'').trim()||(x.photos||[]).length)out.push({id:x.id,by:meKey(),mine:true,date:x.date,t:x.t,photos:x.photos||[],c:x.c||x.u||0,u:x.u||0,key:function(id){return id}})});
+  ((sh&&sh.cache&&sh.cache.diary)||[]).forEach(function(x){out.push({id:x.id,by:shOther()||'harry',mine:false,date:x.date,t:x.t,photos:x.photos||[],c:x.c||x.u||0,u:x.u||0,key:function(id){return 'sp-'+id}})});
+  return out.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(b.c||0)-(a.c||0)});
+}
+function coupleOn(d){return allPosts().filter(function(p){return p.date===d})}
+function comForPost(p){
+  var f=function(c){return c.pid?c.pid===p.id:(c.owner===p.by&&c.date===p.date)};
+  var mine=(S.dcom||[]).filter(f),theirs=((sh.cache&&sh.cache.comments)||[]).filter(f);
+  return mine.concat(theirs).sort(function(a,b){return (a.u||0)-(b.u||0)});
+}
+function igDate(d){var dt=parse(d),y=dt.getFullYear()!==parse(todayS()).getFullYear()?dt.getFullYear()+'년 ':'';return y+(dt.getMonth()+1)+'월 '+dt.getDate()+'일 '+DOW[dt.getDay()]+'요일'}
+function avatar(by){return h('span',{class:'av'+(by===meKey()?' me':'')},(SH_NAMES[by]||'?').slice(0,1))}
+function igMedia(p){
+  var ph=p.photos||[];if(!ph.length)return null;
+  var wrap=h('div',{class:'igm'}),track=h('div',{class:'igt'});
+  ph.forEach(function(id){
+    var k=p.key(id),img=h('img',{alt:'',loading:'lazy'});setThumb(k,img);
+    img.addEventListener('dblclick',function(){if(thumbUrl[k])openBig(thumbUrl[k])});
+    track.appendChild(h('div',{class:'igs'},img));
+  });
+  wrap.appendChild(track);
+  if(ph.length>1){
+    var cnt=h('span',{class:'igc'},'1/'+ph.length),dots=h('div',{class:'igd'});
+    ph.forEach(function(_,i){dots.appendChild(h('i',{class:i===0?'on':''}))});
+    track.addEventListener('scroll',function(){
+      var i=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));
+      cnt.textContent=(i+1)+'/'+ph.length;
+      [].forEach.call(dots.children,function(x,j){x.className=j===i?'on':''});
+    },{passive:true});
+    var go=function(n){track.scrollBy({left:n*track.clientWidth,behavior:'smooth'})};
+    wrap.appendChild(h('button',{class:'ign l',type:'button','aria-label':'이전 사진',onclick:function(){go(-1)}},'‹'));
+    wrap.appendChild(h('button',{class:'ign r',type:'button','aria-label':'다음 사진',onclick:function(){go(1)}},'›'));
+    wrap.appendChild(cnt);
+    return h('div',{},wrap,dots);
   }
-  if((p.t||'').trim())card.appendChild(h('div',{class:'ctext'},p.t));
-  if(p.mine)card.appendChild(h('div',{class:'diact'},
-    h('button',{class:'btn danger',onclick:function(){dKind='couple';dDate=d;deleteDiary()}},'삭제'),
-    h('button',{class:'btn',onclick:function(){openCoupleEdit(d)}},'수정')));
-  card.appendChild(commentThread(p.by,d));
+  return wrap;
+}
+function igComments(p){
+  var box=h('div',{class:'igcm'}),list=comForPost(p),open=box;
+  var rows=h('div',{});
+  function row(c){
+    var me=c.by===meKey();
+    var r=h('div',{class:'igr'},h('b',{},SH_NAMES[c.by]||''),h('span',{class:'tx'},c.t),h('small',{},comTime(c.u||0)));
+    if(me){
+      var del=h('button',{class:'cmx',title:'댓글 삭제','aria-label':'댓글 삭제'},'✕');
+      del.addEventListener('click',function(){
+        if(!confirm('이 댓글을 지울까요?'))return;
+        S.dcom=(S.dcom||[]).filter(function(x){return x.id!==c.id});S.tomb[c.id]=Date.now();touch();render();
+      });
+      r.appendChild(del);
+    }
+    return r;
+  }
+  if(list.length>2&&!p.__all){
+    var more=h('button',{class:'igmore',type:'button'},'댓글 '+list.length+'개 모두 보기');
+    more.addEventListener('click',function(){rows.textContent='';list.forEach(function(c){rows.appendChild(row(c))});more.remove()});
+    box.appendChild(more);
+    list.slice(-2).forEach(function(c){rows.appendChild(row(c))});
+  }else list.forEach(function(c){rows.appendChild(row(c))});
+  box.appendChild(rows);
+  var inp=h('input',{type:'text',placeholder:'댓글 달기…',maxlength:'300',enterkeyhint:'send'});
+  var send=function(){
+    var v=inp.value.trim();if(!v)return;
+    (S.dcom=S.dcom||[]).push({id:'c-'+uid(),pid:p.id,owner:p.by,date:p.date,t:v,by:meKey(),u:Date.now()});
+    inp.value='';refocus='#post-'+p.id+' .igin input';touch();render();
+  };
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();send()}});
+  box.appendChild(h('div',{class:'igin'},avatar(meKey()),inp,h('button',{class:'igpost',type:'button',onclick:send},'게시')));
+  return box;
+}
+function igCard(p){
+  var card=h('article',{class:'ig','id':'post-'+p.id,'data-date':p.date});
+  var head=h('div',{class:'igh'},avatar(p.by),h('div',{class:'ign2'},h('b',{},SH_NAMES[p.by]||''),h('small',{},igDate(p.date))),h('span',{class:'sp'}));
+  if(p.mine){
+    head.appendChild(h('button',{class:'mini',onclick:function(){openCoupleEdit(p.id)}},'수정'));
+    head.appendChild(h('button',{class:'mini',style:'color:var(--danger)',onclick:function(){dKind='couple';cdCur=p.id;dDate=p.date;deleteDiary()}},'삭제'));
+  }
+  card.appendChild(head);
+  var m=igMedia(p);if(m)card.appendChild(m);
+  if((p.t||'').trim()){
+    var cap=h('div',{class:'igcap'+(m?'':' big')},h('b',{},SH_NAMES[p.by]||''),' ',h('span',{},p.t));
+    card.appendChild(cap);
+    if(m&&(p.t.length>90||p.t.split('\n').length>3)){
+      cap.classList.add('clamp');
+      var mb=h('button',{class:'igmore',type:'button'},'더 보기');
+      mb.addEventListener('click',function(){cap.classList.remove('clamp');mb.remove()});
+      card.appendChild(mb);
+    }
+  }
+  card.appendChild(igComments(p));
   return card;
 }
-function coupleDay(d){
-  var el=h('div',{class:'dib couple'}),dt=parse(d);
-  el.appendChild(leafHead('해리코지',(dt.getMonth()+1)+'월 '+dt.getDate()+'일 '+DOW_FULL[dt.getDay()].slice(0,3)+' · 같이 쓰는 다이어리'));
-  if(!shReady())el.appendChild(h('div',{class:'cnote'},'상대와 공유가 연결되면 '+(sh.me==='harry'?'시윤':'해리')+'의 글도 여기에 같이 보여요. (⋯ → 상대와 공유)'));
-  var posts=coupleOn(d);
-  if(!cdEntry(d))el.appendChild(h('button',{class:'btn primary cwrite',onclick:function(){openCoupleEdit(d)}},posts.length?'나도 쓰기':'오늘 이야기 쓰기'));
-  if(!posts.length)el.appendChild(h('div',{class:'diempty',style:'padding:30px 0'},'이 날은 아직 둘 다 안 썼어요'));
-  posts.forEach(function(p){el.appendChild(couplePost(p,d))});
-  return el;
+function igProfile(posts,compact){
+  var mineN=posts.filter(function(p){return p.mine}).length;
+  var box=h('div',{class:'igpro'+(compact?' compact':'')},
+    h('div',{class:'igpt'},h('span',{class:'tt'},'해리코지'),h('span',{class:'sp'}),
+      h('button',{class:'btn primary',onclick:function(){openCoupleNew(todayS())}},'+ 새 게시물')),
+    h('div',{class:'igst'},
+      h('div',{},h('b',{},''+posts.length),h('span',{},'게시물')),
+      h('div',{},h('b',{},''+mineN),h('span',{},SH_NAMES[meKey()]||'나')),
+      h('div',{},h('b',{},''+(posts.length-mineN)),h('span',{},SH_NAMES[shOther()||'harry']||'상대'))));
+  if(!shReady())box.appendChild(h('div',{class:'cnote'},'상대와 공유가 연결되면 '+(meKey()==='harry'?'시윤':'해리')+'의 게시물도 여기에 같이 올라와요. (⋯ → 상대와 공유)'));
+  return box;
+}
+function igGrid(posts,onPick){
+  var g=h('div',{class:'iggrid'});
+  posts.forEach(function(p){
+    var t=h('button',{class:'igtile',type:'button',title:igDate(p.date)});
+    if(p.photos.length){var img=h('img',{alt:'',loading:'lazy'});setThumb(p.key(p.photos[0]),img);t.appendChild(img);if(p.photos.length>1)t.appendChild(h('span',{class:'pcnt'},''+p.photos.length))}
+    else t.appendChild(h('span',{class:'igtt'},(p.t||'').trim().slice(0,40)));
+    t.appendChild(h('span',{class:'igtw '+(p.mine?'me':'')},(SH_NAMES[p.by]||'?').slice(0,1)));
+    t.addEventListener('click',function(){onPick(p)});
+    g.appendChild(t);
+  });
+  if(!posts.length)g.appendChild(h('div',{class:'empty',style:'grid-column:1/-1;padding:20px 0'},'아직 게시물이 없어요'));
+  return g;
+}
+function igFeed(posts){
+  var f=h('div',{class:'igfeed'});
+  if(!posts.length){
+    f.appendChild(h('div',{class:'diempty'},'첫 게시물을 올려 보세요',h('br'),h('button',{class:'btn primary',onclick:function(){openCoupleNew(todayS())}},'+ 새 게시물')));
+    return f;
+  }
+  var n=igLimit;
+  if(igFocus){var ix=-1;posts.forEach(function(p,i){if(ix<0&&(p.id===igFocus||p.date<=igFocus))ix=i});if(ix>=n)n=ix+4}
+  posts.slice(0,n).forEach(function(p){f.appendChild(igCard(p))});
+  if(posts.length>n)f.appendChild(h('button',{class:'btn igload',onclick:function(){igLimit+=12;render()}},'이전 게시물 더 보기'));
+  return f;
+}
+function igScrollTo(){
+  if(!igFocus)return;
+  var el=document.getElementById('post-'+igFocus);
+  if(!el){var all=document.querySelectorAll('#spread .ig');for(var i=0;i<all.length;i++)if(all[i].getAttribute('data-date')<=igFocus){el=all[i];break}}
+  igFocus=null;
+  if(el)setTimeout(function(){el.scrollIntoView({block:'start'})},30);
+}
+function renderCouple(A,B,wide){
+  var posts=allPosts();
+  if(wide){
+    A.appendChild(igFeed(posts));
+    B.appendChild(igProfile(posts,false));
+    B.appendChild(igGrid(posts,function(p){igFocus=p.id;render()}));
+  }else{
+    A.appendChild(igProfile(posts,true));
+    A.appendChild(h('div',{class:'igtab'},
+      h('button',{class:igMode==='feed'?'on':'',onclick:function(){igMode='feed';keepScroll=false;render()}},'피드'),
+      h('button',{class:igMode==='grid'?'on':'',onclick:function(){igMode='grid';keepScroll=false;render()}},'모아보기')));
+    if(igMode==='grid')A.appendChild(igGrid(posts,function(p){igMode='feed';igFocus=p.id;render()}));
+    else A.appendChild(igFeed(posts));
+  }
 }
 
 /* ---------- event modal ---------- */
@@ -2014,6 +2178,7 @@ function showEdit(){
   $('#eTitle').textContent=(dKind==='couple'?'해리코지 · ':'')+dateLabel(dDate);
   $('#dTxt').placeholder=dKind==='couple'?'오늘 같이 남기고 싶은 이야기':'오늘 하루는 어땠나요?';
   $('#dTxt').value=e?e.t||'':'';
+  cdDateUI();
   renderDiaryPhotos();$('#diaryOv').scrollTop=0;fitLines($('#dTxt'));
 }
 function openDiary(date){
@@ -2279,8 +2444,8 @@ function shPushSoon(){if(!shReady())return;clearTimeout(sh.timer);sh.timer=setTi
 function shMine(){
   var evs=S.events.filter(function(e){return e.sh}).map(function(e){return {id:e.id,title:e.title,date:e.date,endDate:e.endDate||'',allDay:!!e.allDay,start:e.start||'',end:e.end||'',note:e.note||'',loc:e.loc||'',addr:e.addr||'',lat:e.lat||null,lng:e.lng||null,u:e.u||0}}).sort(byId);
   var cyc=cy.mode==='self'?S.cycle.map(function(x){return {id:x.id,s:x.s,e:x.e||'',u:x.u||0}}).sort(byId):[];
-  var dia=(S.cdiary||[]).filter(function(x){return (x.t||'').trim()||(x.photos||[]).length}).map(function(x){return {id:x.id,date:x.date,t:x.t||'',photos:(x.photos||[]).slice(),u:x.u||0}}).sort(byId);
-  var com=(S.dcom||[]).filter(function(c){return c.by===sh.me||(!c.by&&sh.me)}).map(function(c){return {id:c.id,owner:c.owner,date:c.date,t:c.t,by:c.by,u:c.u||0}}).sort(byId);
+  var dia=(S.cdiary||[]).filter(function(x){return (x.t||'').trim()||(x.photos||[]).length}).map(function(x){return {id:x.id,date:x.date,t:x.t||'',photos:(x.photos||[]).slice(),c:x.c||x.u||0,u:x.u||0}}).sort(byId);
+  var com=(S.dcom||[]).filter(function(c){return c.by===sh.me||(!c.by&&sh.me)}).map(function(c){return {id:c.id,pid:c.pid||'',owner:c.owner,date:c.date,t:c.t,by:c.by,u:c.u||0}}).sort(byId);
   return {events:evs,cycle:cyc,diary:dia,comments:com};
 }
 async function shPush(){
