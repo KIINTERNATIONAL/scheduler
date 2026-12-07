@@ -349,6 +349,10 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 .arow .ai{font-size:10.5px;flex:none;border:1px solid currentColor;border-radius:8px;padding:0 6px}
 .arow .ai.ann{color:#c2185b}.arow .ai.bd{color:#7b3fa8}
 .arow .am{flex:1;min-width:0}.arow .am b{font-size:14px}.arow .am div{font-size:12px;color:var(--sub);line-height:1.5}
+.evcm{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.evcm .igr{padding-left:2px}
+.evcm .igin{padding:8px 0 0}
+.ev .tag.cmc{color:var(--sub);border-color:var(--line2)}
 .evvc{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--sub);margin-bottom:8px;flex-wrap:wrap}
 .evvc .dot{width:9px;height:9px;border-radius:50%}
 .evvc .tag{font-size:10.5px;color:var(--shc);border:1px solid var(--shc);border-radius:8px;padding:0 6px}
@@ -613,6 +617,7 @@ button,select{font:inherit;color:inherit;cursor:pointer}
     <div class="note" id="shvW" style="margin-top:6px"></div>
     <div id="shvLoc" hidden></div>
     <div class="vnote" id="shvN" style="min-height:0;margin-top:10px"></div>
+    <div id="shvCm" hidden></div>
     <div class="mfoot"><div class="sp"></div><button class="btn primary" id="shvClose">닫기</button></div>
   </div>
 </div>
@@ -625,6 +630,7 @@ button,select{font:inherit;color:inherit;cursor:pointer}
     <div id="evvW"></div>
     <div id="evvLoc" hidden></div>
     <div id="evvN"></div>
+    <div id="evvCm" hidden></div>
     <div class="mfoot"><button class="btn" id="evvClose">닫기</button><div class="sp"></div><button class="btn primary" id="evvEdit">수정하기</button></div>
   </div>
 </div>
@@ -1279,6 +1285,9 @@ function showEv(id){
   $('#evvN').hidden=!e.note;
   var lc=$('#evvLoc');lc.textContent='';lc.hidden=!e.loc;
   if(e.loc)lc.appendChild(locBlock(e));
+  var cm=$('#evvCm');
+  if(e.sh&&shReady())evThread(cm,'ev:'+e.id,meKey(),e.date);
+  else{cm.hidden=true;cm.textContent='';if(evThreadCtx&&evThreadCtx.box===cm)evThreadCtx=null}
   $('#evvOv').classList.add('open');
 }
 /* ---------- 장소 (카카오 장소 검색 → 핀 → 네이버 지도 앱으로 열기) ---------- */
@@ -1466,7 +1475,7 @@ function dayPanel(d,o){
     el.appendChild(h('div',{class:'ev',onclick:function(){showEv(e.id)}},
       h('span',{class:'tm'},timeLabel(e,d)),
       h('span',{class:'bar',style:'background:'+evColor(e)}),
-      h('span',{class:'tt'},e.title,/*CYCLE*/e.sh?h('span',{class:'tag'},'공유'):null,/*/CYCLE*/
+      h('span',{class:'tt'},e.title,/*CYCLE*/e.sh?h('span',{class:'tag'},'공유'):null,e.sh&&comForPid('ev:'+e.id).length?h('span',{class:'tag cmc'},'댓글 '+comForPid('ev:'+e.id).length):null,/*/CYCLE*/
         e.loc?h('div',{class:'enote'},'장소 · '+e.loc):null,
         e.note?h('div',{class:'enote'},e.note):null)));
   });
@@ -1965,6 +1974,49 @@ function renderCouple(A,B,wide){
     if(igMode==='grid')A.appendChild(igGrid(posts,function(p){igMode='feed';igFocus=p.id;render()}));
     else A.appendChild(igFeed(posts));
   }
+}
+
+/* ---------- 공유 일정 댓글 ---------- */
+/* 내가 공유한 일정·상대가 공유한 일정에 둘 다 댓글. S.dcom에 pid:'ev:일정id', owner:일정 주인, date:일정 날짜로 저장 → 다이어리 댓글과 같은 길로 동기화·공유 */
+var evThreadCtx=null;
+function comForPid(pid){
+  var f=function(c){return c.pid===pid};
+  return (S.dcom||[]).filter(f).concat(((sh.cache&&sh.cache.comments)||[]).filter(f)).sort(function(a,b){return (a.u||0)-(b.u||0)});
+}
+function evThread(box,pid,owner,date,focus){
+  evThreadCtx={box:box,pid:pid,owner:owner,date:date};
+  box.textContent='';box.hidden=false;box.className='evcm';
+  var list=comForPid(pid);
+  box.appendChild(h('div',{class:'cmh'},'댓글'+(list.length?' '+list.length:'')));
+  list.forEach(function(c){
+    var me=c.by===meKey();
+    var r=h('div',{class:'igr'},h('b',{},SH_NAMES[c.by]||''),h('span',{class:'tx'},c.t),h('small',{},comTime(c.u||0)));
+    if(me){
+      var del=h('button',{class:'cmx',title:'댓글 삭제','aria-label':'댓글 삭제'},'✕');
+      del.addEventListener('click',function(){
+        if(!confirm('이 댓글을 지울까요?'))return;
+        S.dcom=(S.dcom||[]).filter(function(x){return x.id!==c.id});S.tomb[c.id]=Date.now();touch();render();
+        evThread(box,pid,owner,date);
+      });
+      r.appendChild(del);
+    }
+    box.appendChild(r);
+  });
+  var inp=h('input',{type:'text',placeholder:'댓글 달기…',maxlength:'300',enterkeyhint:'send'});
+  var send=function(){
+    var v=inp.value.trim();if(!v)return;
+    (S.dcom=S.dcom||[]).push({id:'c-'+uid(),pid:pid,owner:owner,date:date,t:v,by:meKey(),u:Date.now()});
+    touch();render();evThread(box,pid,owner,date,true);
+  };
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();send()}});
+  box.appendChild(h('div',{class:'igin'},avatar(meKey()),inp,h('button',{class:'igpost',type:'button',onclick:send},'게시')));
+  if(focus)setTimeout(function(){inp.focus()},20);
+}
+function evThreadRefresh(){   // 상대 댓글이 새로 오면 열려 있는 일정 창의 댓글도 새로
+  var c=evThreadCtx;if(!c||!c.box.isConnected)return;
+  var ov=c.box.closest('.ov');if(!ov||!ov.classList.contains('open'))return;
+  if(c.box.contains(document.activeElement)&&document.activeElement.value)return;   // 쓰는 중이면 건드리지 않음
+  evThread(c.box,c.pid,c.owner,c.date);
 }
 
 /* ---------- event modal ---------- */
@@ -2490,7 +2542,7 @@ async function shPull(){
     var was=stable(sh.cache.events)+stable(sh.cache.cycle)+stable(sh.cache.diary||[])+stable(sh.cache.comments||[]),now2=stable(d.events)+stable(d.cycle)+stable(d.diary)+stable(d.comments);
     sh.cache={events:d.events,cycle:d.cycle,diary:d.diary,comments:d.comments,at:Date.now()};sh.err='';
     try{localStorage.setItem(SH_CACHE,JSON.stringify(sh.cache))}catch(e){}
-    if(was!==now2){cyInv();render();refreshDiaryView()}
+    if(was!==now2){cyInv();render();refreshDiaryView();evThreadRefresh()}
     if(await shPhotoDown(b,d.diary))render();
   }catch(e){
     sh.err=(e instanceof TypeError)?'인터넷에 연결할 수 없어요 (저장해 둔 내용을 보여 줘요)':((e&&e.message)||'불러오기 실패');
@@ -2516,6 +2568,7 @@ function shCard(d,card,detail){
       h('span',{class:'tm'},e.allDay?'종일':(e.date!==d?'계속':e.start||'')),
       h('span',{class:'bar',style:'background:'+SH_COLOR}),
       h('span',{class:'tt'},h('small',{style:'color:'+SH_COLOR+';font-weight:700;font-family:inherit'},shName()+' '),e.title,
+        e.id&&comForPid('ev:'+e.id).length?h('span',{class:'tag cmc'},'댓글 '+comForPid('ev:'+e.id).length):null,
         detail&&e.note?h('div',{class:'enote'},e.note):null)));
   });
 }
@@ -2526,6 +2579,7 @@ function shView(e){
   w+=e.allDay?' · 종일':(e.start?' · '+e.start+(e.end?' ~ '+e.end:''):'');
   $('#shvW').textContent=w;$('#shvN').textContent=e.note||'';
   var sl=$('#shvLoc');sl.textContent='';sl.hidden=!e.loc;if(e.loc)sl.appendChild(locBlock(e));
+  if(e.id)evThread($('#shvCm'),'ev:'+e.id,shOther(),e.date);
   $('#shvOv').classList.add('open');
 }
 function shEvUI(e){   // 일정 창의 "상대에게 공유" 체크박스 — 공유 연결 전에는 눌리지 않게 흐리게 보여 줌
