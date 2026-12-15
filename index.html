@@ -317,6 +317,15 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 .cars>*{flex:0 0 100%;aspect-ratio:1;scroll-snap-align:center;object-fit:cover;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:12px}
 .cars img{cursor:pointer;display:block;width:100%;min-width:100%;max-width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .cnt{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.55);color:#fff;border-radius:10px;font-size:11px;padding:1px 8px}
+.cklist{margin:6px 0 4px}
+.ckh{font-size:12px;color:var(--sub);letter-spacing:.04em;margin:0 2px 4px}
+.ckrow{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 2px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ckb{flex:none;width:20px;height:20px;margin-top:1px;border:1.5px solid var(--ink);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;line-height:1}
+.ckt{flex:1;min-width:0;white-space:pre-wrap;word-break:break-word;line-height:1.45}
+.ckrow.done .ckb{background:var(--ink);color:var(--paper)}
+.ckrow.done .ckt{text-decoration:line-through;color:var(--sub)}
+.btn.ckmode.on{border-color:var(--ink);font-weight:700}
+.vact .sp,.diact .sp{flex:1}
 .vmeta{margin:14px 2px 6px;color:var(--sub);font-size:12px;letter-spacing:.04em}
 .vnote{white-space:pre-wrap;word-break:break-word;font-size:15px;min-height:240px}
 .vact{display:flex;gap:8px;justify-content:flex-end;margin:16px 0 28px}
@@ -706,6 +715,7 @@ button,select{font:inherit;color:inherit;cursor:pointer}
       
       <div class="pfoot">
         <button class="btn" id="dAdd">사진 추가</button>
+        <button class="btn ckmode" id="dCk" type="button">☐ 체크리스트</button>
         
         <input type="file" id="dFile" accept="image/*" multiple hidden>
         <div class="sp"></div>
@@ -1590,8 +1600,9 @@ function diaryPanel(d){
       el.appendChild(th);
     }
   }
-  if((e.t||'').trim())el.appendChild(h('div',{class:'ditext lined'},e.t));
+  if((e.t||'').trim())el.appendChild(e.ck?ckList(d,e):h('div',{class:'ditext lined'},e.t));
   el.appendChild(h('div',{class:'diact'},
+    ckToggleBtn(d,e),h('div',{class:'sp'}),
     h('button',{class:'btn danger',onclick:function(){dKind='me';dDate=d;deleteDiary()}},'삭제'),
     h('button',{class:'btn',onclick:function(){openDiaryEdit(d)}},'수정')));
   return el;
@@ -2019,6 +2030,51 @@ function evThreadRefresh(){   // 상대 댓글이 새로 오면 열려 있는 �
   evThread(c.box,c.pid,c.owner,c.date);
 }
 
+/* ---------- 다이어리 체크리스트 ---------- */
+/* e.ck=true면 한 줄 = 한 항목. 완료한 줄은 글 앞에 '✓ '를 붙여 저장 → 수정 화면에서도 보이고, 글과 같이 동기화됨 */
+var CK='✓ ';
+function ckDone(line){return line.indexOf(CK)===0}
+function ckToggleLine(date,i){
+  var e=dEntry(date);if(!e)return;
+  var ls=(e.t||'').split('\n');if(i>=ls.length)return;
+  ls[i]=ckDone(ls[i])?ls[i].slice(CK.length):CK+ls[i];
+  diarySet(date,{t:ls.join('\n')});
+  if($('#diaryOv').classList.contains('open')&&dMode==='view'&&dKind==='me'&&dDate===date)renderView();
+}
+function ckList(date,e){
+  var ls=(e.t||'').split('\n'),box=h('div',{class:'cklist'}),n=0,dn=0;
+  ls.forEach(function(line,i){
+    if(!line.replace(CK,'').trim())return;
+    var done=ckDone(line);n++;if(done)dn++;
+    var row=h('button',{type:'button',class:'ckrow'+(done?' done':''),'aria-pressed':done?'true':'false'},
+      h('span',{class:'ckb'},done?'✓':''),h('span',{class:'ckt'},done?line.slice(CK.length):line));
+    row.addEventListener('click',function(){ckToggleLine(date,i)});
+    box.appendChild(row);
+  });
+  box.insertBefore(h('div',{class:'ckh'},'완료 '+dn+' / '+n+(n&&dn===n?' · 다 했어요':'')),box.firstChild);
+  return box;
+}
+function ckToggleBtn(date,e){   // 보기 화면에서 바로 체크리스트 ↔ 일반 글
+  return h('button',{class:'btn ckmode'+(e.ck?' on':''),title:'체크리스트로 보기',onclick:function(){
+    diarySet(date,{ck:!e.ck});
+    if($('#diaryOv').classList.contains('open')&&dMode==='view'&&dDate===date)renderView();
+  }},e.ck?'☑ 체크리스트':'☐ 체크리스트');
+}
+var dCkNew=false;   // 아직 글이 없을 때 누른 체크리스트 설정
+function ckEditUI(){
+  var b=$('#dCk');if(!b)return;
+  b.hidden=dKind==='couple';
+  var e=dGet(dDate),on=e?!!e.ck:dCkNew;
+  b.classList.toggle('on',on);b.textContent=on?'☑ 체크리스트':'☐ 체크리스트';
+  if(dKind!=='couple')$('#dTxt').placeholder=on?'한 줄에 하나씩 적으면 체크할 수 있어요':'오늘 하루는 어땠나요?';
+}
+function ckEditToggle(){
+  flushDiary();
+  var e=dGet(dDate);
+  if(e)dPut(dDate,{ck:!e.ck});else dCkNew=!dCkNew;
+  ckEditUI();
+}
+
 /* ---------- event modal ---------- */
 var editingId=null;
 function syncAll(){$('#timeRow').style.display=$('#evAll').checked?'none':'flex'}
@@ -2132,7 +2188,7 @@ var dDate=todayS(),dTimer=null,dUrls=[],dMode='view';
 function flushDiary(){
   if(dTimer){clearTimeout(dTimer);dTimer=null;
     var e=dGet(dDate),v=$('#dTxt').value;
-    if((e?e.t||'':'')!==v)dPut(dDate,{t:v});
+    if((e?e.t||'':'')!==v){var pt={t:v};if(!e&&dCkNew&&dKind==='me')pt.ck=true;dPut(dDate,pt)}
   }
 }
 function revokeUrls(){dUrls.forEach(function(u){URL.revokeObjectURL(u)});dUrls=[]}
@@ -2167,9 +2223,10 @@ function renderView(){
     body.appendChild(car);
   }
   body.appendChild(h('div',{class:'vmeta'},DOW_FULL[dt.getDay()]+' · '+dt.getFullYear()+'.'+(dt.getMonth()+1)+'.'+dt.getDate()));
-  var vn=h('div',{class:'vnote lined'},e.t||'');body.appendChild(vn);
-  fitLines(vn);
-  body.appendChild(h('div',{class:'vact'},h('button',{class:'btn danger',onclick:deleteDiary},'삭제'),h('button',{class:'btn',onclick:showEdit},'수정')));
+  if(e.ck&&dKind==='me')body.appendChild(ckList(dDate,e));
+  else{var vn=h('div',{class:'vnote lined'},e.t||'');body.appendChild(vn);
+  fitLines(vn);}
+  body.appendChild(h('div',{class:'vact'},dKind==='me'?ckToggleBtn(dDate,e):null,h('div',{class:'sp'}),h('button',{class:'btn danger',onclick:deleteDiary},'삭제'),h('button',{class:'btn',onclick:showEdit},'수정')));
 }
 /* 줄 칸: 기본 8줄, 글이 8줄을 넘으면 아래로 5줄 더 */
 function fitLines(el){
@@ -2233,6 +2290,7 @@ function showEdit(){
   $('#dTxt').placeholder=dKind==='couple'?'오늘 같이 남기고 싶은 이야기':'오늘 하루는 어땠나요?';
   $('#dTxt').value=e?e.t||'':'';
   cdDateUI();
+  dCkNew=false;ckEditUI();
   renderDiaryPhotos();$('#diaryOv').scrollTop=0;fitLines($('#dTxt'));
 }
 function openDiary(date){
@@ -3038,6 +3096,7 @@ function bind(){
   $('#vPrev').onclick=function(){shiftDiary(-1)};$('#vNext').onclick=function(){shiftDiary(1)};
   $('#dTxt').addEventListener('input',function(){fitLines(this);clearTimeout(dTimer);dTimer=setTimeout(flushDiary,600)});
   $('#dAdd').onclick=function(){$('#dFile').click()};
+  $('#dCk').onclick=ckEditToggle;
   
   $('#dFile').onchange=function(){var f=[].slice.call(this.files);this.value='';if(f.length)addPhotos(f)};
   $('#imgOv').addEventListener('click',function(){this.classList.remove('open')});
