@@ -2600,8 +2600,8 @@ async function shPull(){
     var was=stable(sh.cache.events)+stable(sh.cache.cycle)+stable(sh.cache.diary||[])+stable(sh.cache.comments||[]),now2=stable(d.events)+stable(d.cycle)+stable(d.diary)+stable(d.comments);
     sh.cache={events:d.events,cycle:d.cycle,diary:d.diary,comments:d.comments,at:Date.now()};sh.err='';
     try{localStorage.setItem(SH_CACHE,JSON.stringify(sh.cache))}catch(e){}
-    if(was!==now2){cyInv();render();refreshDiaryView();evThreadRefresh()}
-    if(await shPhotoDown(b,d.diary))render();
+    if(was!==now2){cyInv();if(listBusy())sync.pendingRender=true;else render();refreshDiaryView();evThreadRefresh()}
+    if(await shPhotoDown(b,d.diary)){if(listBusy())sync.pendingRender=true;else render()}
   }catch(e){
     sh.err=(e instanceof TypeError)?'인터넷에 연결할 수 없어요 (저장해 둔 내용을 보여 줘요)':((e&&e.message)||'불러오기 실패');
   }finally{sh.pulling=false;shRefreshUI()}
@@ -3204,7 +3204,7 @@ function bind(){
   /*CYCLE*/setInterval(function(){if(!document.hidden)shPull()},120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)shPull()});/*/CYCLE*/
   setInterval(function(){if(!document.hidden)scheduleSync(0)},120000);   // 2분마다 (앱을 열거나 수정하면 바로 동기화)
 
-  var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){render()},120)});
+  var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(listBusy())sync.pendingRender=true;else render()},120)});   // 글 쓰는 중엔 다시 그리지 않음 (안드로이드는 키보드가 뜨면 화면 크기가 바뀜 → 입력칸이 사라져 키보드가 닫혔음)
   var lastDay=todayS();
   document.addEventListener('visibilitychange',function(){
     if(!document.hidden&&todayS()!==lastDay){lastDay=todayS();selectDay(lastDay)}
