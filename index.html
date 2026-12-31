@@ -405,6 +405,7 @@ button,select{font:inherit;color:inherit;cursor:pointer}
   .add input{font-size:15px !important}
   .top{padding:10px 12px 8px;gap:6px}
   .cheer{order:9;width:100%;font-size:11.5px}
+  .android #installBtn{order:8}   /* 앱 설치 버튼이 떠도 ⋯ 버튼은 윗줄에 */
   body{background:var(--paper)}
   .book{padding:0 0 calc(74px + env(safe-area-inset-bottom))}
   .spread{display:block;height:auto;min-height:0;border-radius:0;box-shadow:none;border-top:1px solid var(--line)}
@@ -527,6 +528,23 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 .cyleg i{display:inline-block;width:14px;height:5px;border-radius:2px;margin-right:4px;vertical-align:middle}
 /*/CYCLE*/
 </style>
+<script>
+/* 안드로이드에서만: ① 다크모드여도 항상 종이색 ② 폰에서 아이폰(폭 402)과 같은 비율로 조금 작게. 아이폰·PC는 이 부분을 타지 않아요 */
+(function(){
+  if(!/Android/i.test(navigator.userAgent))return;
+  var root=document.documentElement;root.classList.add('android');
+  root.style.colorScheme='only light';
+  [].forEach.call(document.styleSheets,function(sh){
+    var rs;try{rs=sh.cssRules}catch(e){return}
+    [].forEach.call(rs||[],function(r){if(r.media&&/prefers-color-scheme:\s*dark/.test(r.media.mediaText))r.media.mediaText='not all'});
+  });
+  var short=Math.min(screen.width,screen.height);
+  if(short<402){
+    var k=(short/402).toFixed(4);
+    document.querySelector('meta[name=viewport]').setAttribute('content','initial-scale='+k+',minimum-scale='+k+',maximum-scale='+k+',viewport-fit=cover');
+  }
+})();
+</script>
 </head>
 <body>
 <div class="app">
