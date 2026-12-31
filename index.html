@@ -228,6 +228,8 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 @media (hover:none){.todo .x{opacity:.6}}
 .add{display:flex;gap:6px;margin-top:6px;align-items:center}
 .add input{flex:1;min-width:0;border:0;border-bottom:1px solid var(--line2);background:transparent;color:var(--ink);padding:6px 2px;font:inherit;border-radius:0}
+.add .addb{flex:none;white-space:nowrap}
+.add .mini{flex:none;white-space:nowrap}
 .add input:focus{outline:none;border-bottom-color:var(--ink)}
 .add select{width:70px;border:1px solid var(--line);background:transparent;border-radius:6px;padding:3px 2px;font-size:12px;color:var(--sub)}
 .mi{border-bottom:1px solid var(--line);padding:4px 0}
@@ -1514,15 +1516,16 @@ function dayPanel(d,o){
   });
   var cs=catSelect('tcat',lastTodoCat,'분류');
   cs.addEventListener('change',function(){lastTodoCat=cs.value});
-  var inp=h('input',{type:'text',placeholder:'할 일 추가 (Enter)',maxlength:'200','data-add':d});
-  inp.addEventListener('keydown',function(ev){
-    if(ev.key==='Enter'&&!ev.isComposing){
-      var v=inp.value.trim();if(!v)return;
-      (S.todos[d]=S.todos[d]||[]).push({id:uid(),t:v,d:false,c:cs.value||'',u:Date.now()});
-      refocus='[data-add="'+d+'"]';touch();render();
-    }
-  });
-  var add=h('div',{class:'add'},cs,inp);
+  var inp=h('input',{type:'text',placeholder:'할 일 추가',enterkeyhint:'done',maxlength:'200','data-add':d});
+  function addTodo(){
+    var v=inp.value.trim();if(!v){inp.focus();return}
+    (S.todos[d]=S.todos[d]||[]).push({id:uid(),t:v,d:false,c:cs.value||'',u:Date.now()});
+    refocus='[data-add="'+d+'"]';touch();render();
+  }
+  inp.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&!ev.isComposing)addTodo()});
+  var reg=h('button',{class:'btn primary addb',type:'button',onclick:addTodo},'등록');
+  reg.addEventListener('mousedown',function(ev){ev.preventDefault()});   // 눌러도 입력칸 포커스 유지 → 키보드가 닫히지 않고 이어서 입력 가능
+  var add=h('div',{class:'add'},cs,inp,reg);
   if(tl.some(function(t){return !t.d})){
     add.appendChild(h('button',{class:'mini',title:'미완료 할 일을 내일로 옮기기',onclick:function(){
       var nx=addDays(d,1),moving=S.todos[d].filter(function(t){return !t.d});
