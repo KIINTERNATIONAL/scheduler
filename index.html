@@ -1781,7 +1781,7 @@ async function shPhotoUp(b,dia){   // 공유한 다이어리 사진을 공유 �
       if(up.ids[id])continue;
       var v=await pGet(id);if(!v||!v.b)continue;
       var body={message:'share photo',content:await blobB64(v.b)};if(b.branch)body.branch=b.branch;
-      var r=await tfetch(shURL(b,'shared/'+sh.me+'/'+encodeURIComponent(id),false),{method:'PUT',headers:shHdr(b,{'Content-Type':'application/json'}),body:JSON.stringify(body)},60000);
+      var r;try{r=await putPhoto(shURL(b,'shared/'+sh.me+'/'+encodeURIComponent(id),false),{method:'PUT',headers:shHdr(b,{'Content-Type':'application/json'}),body:JSON.stringify(body)})}catch(e){continue}
       if(r.ok||r.status===422){up.ids[id]=1;shUpSet(up)}
       else if(r.status===401||r.status===403)return;
     }
@@ -2176,23 +2176,47 @@ function pOpen(){
     try{
       var r=indexedDB.open('scheduler-photos',1);
       r.onupgradeneeded=function(){r.result.createObjectStore('p')};
-      r.onsuccess=function(){pdb=r.result;res(pdb)};
+      r.onsuccess=function(){var d=r.result;pdb=d;d.onclose=function(){if(pdb===d)pdb=null};d.onversionchange=function(){d.close();if(pdb===d)pdb=null};res(d)};
       r.onerror=function(){res(null)};
     }catch(e){res(null)}
   });
 }
-function pReq(mode,fn){
+function pReq(mode,fn,again){
   return pOpen().then(function(db){
     return new Promise(function(res){
       if(!db)return res(null);
-      try{var q=fn(db.transaction('p',mode).objectStore('p'));q.onsuccess=function(){res(q.result===undefined?null:q.result)};q.onerror=function(){res(null)}}catch(e){res(null)}
+      try{var q=fn(db.transaction('p',mode).objectStore('p'));q.onsuccess=function(){res(q.result===undefined?null:q.result)};q.onerror=function(){res(null)}}
+      catch(e){if(pdb===db)pdb=null;res(again?null:pReq(mode,fn,true))}   // 폰이 보관함 연결을 끊었으면 다시 열어서 한 번 더
     });
   });
 }
 function pGet(id){return pReq('readonly',function(s){return s.get(id)})}
 function pPut(id,v){return pReq('readwrite',function(s){return s.put(v,id)})}
 function pKeys(){return pReq('readonly',function(s){return s.getAllKeys()}).then(function(k){return k||[]})}
-function shrink(file){
+/* 갤럭시 브라우저는 HEIC(아이폰·고효율 사진)를 못 읽어서, 그럴 때만 변환 파일을 불러와 JPG로 바꿈 */
+var heicP=null;
+function loadHeic(){
+  if(!heicP)heicP=new Promise(function(res,rej){
+    var sc=document.createElement('script');sc.src='heic/heic-to.js';
+    sc.onload=function(){window.HeicTo?res(window.HeicTo):rej(new Error('heic'))};
+    sc.onerror=function(){heicP=null;sc.remove();rej(new Error('heic'))};
+    document.head.appendChild(sc);
+  });
+  return heicP;
+}
+async function isHeic(file){
+  try{var a=new Uint8Array(await file.slice(0,12).arrayBuffer()),t=String.fromCharCode.apply(null,a);
+    return t.slice(4,8)==='ftyp'&&/^(hei|hev|mif1|msf1)/.test(t.slice(8,12))}catch(e){return false}
+}
+async function shrink(file){
+  try{return await shrinkImg(file)}
+  catch(e){
+    if(!(await isHeic(file)))throw e;
+    var conv=await loadHeic();
+    return shrinkImg(await conv({blob:file,type:'image/jpeg',quality:0.9}));
+  }
+}
+function shrinkImg(file){
   return new Promise(function(res,rej){
     var url=URL.createObjectURL(file),img=new Image();
     img.onload=function(){
@@ -2267,11 +2291,6 @@ function renderDiaryPhotos(){
   ((e&&e.photos)||[]).forEach(function(id){
     var cell=h('div',{class:'p'},'불러오는 중…');
     box.appendChild(cell);
-    pGet(id).then(function(v){
-      if(!v||!v.b)return;
-      var url=URL.createObjectURL(v.b);dUrls.push(url);
-      var img=h('img',{src:url,alt:''});
-      img.addEventListener('click',function(){openBig(url)});
       var x=h('button',{type:'button',title:'사진 빼기','aria-label':'사진 빼기'},'✕');
       x.addEventListener('click',function(){
         flushDiary();
@@ -2280,6 +2299,12 @@ function renderDiaryPhotos(){
         queuePhotoDel([id]);
         renderDiaryPhotos();
       });
+    cell.appendChild(x);   // 파일을 못 찾는 사진도 뺄 수 있게
+    pGet(id).then(function(v){
+      if(!v||!v.b)return;
+      var url=URL.createObjectURL(v.b);dUrls.push(url);
+      var img=h('img',{src:url,alt:''});
+      img.addEventListener('click',function(){openBig(url)});
       cell.textContent='';cell.appendChild(img);cell.appendChild(x);
     });
   });
@@ -2322,8 +2347,17 @@ function openDiary(date){
 function closeDiary(){var was=$('#diaryOv').classList.contains('open');flushDiary();revokeUrls();$('#diaryOv').classList.remove('open');$('#imgOv').classList.remove('open');if(was)render()}
 function openDiaryEdit(date){dKind='me';dDate=date||todayS();$('#diaryOv').classList.add('open');showEdit()}
 function shiftDiary(n){dDate=addDays(dDate,n);showView()}
-function finishDiary(){
+async function finishDiary(){
   flushDiary();
+  if(photoJob){
+    var k0=dKind,c0=cdCur,d0=dDate,bt=$('#dDone');
+    if(bt.disabled)return;
+    bt.disabled=true;bt.textContent='사진 처리 중…';
+    while(photoJob)await photoJob;
+    bt.disabled=false;bt.textContent='업로드';
+    if(!$('#diaryOv').classList.contains('open')||dMode!=='edit'||dKind!==k0||(k0==='couple'?cdCur!==c0:dDate!==d0))return;
+    flushDiary();
+  }
   if(dKind==='couple'){if(dGet(dDate))toast('해리코지 다이어리에 올렸어요');closeDiary();return}
   if(dGet(dDate)){toast('다이어리를 올렸어요');showView()}else closeDiary();
 }
@@ -2333,19 +2367,37 @@ function refreshDiary(){
   if(!$('#diaryOv').classList.contains('open'))return;
   if(dMode==='edit')renderDiaryPhotos();else renderView();
 }
-async function addPhotos(files){
+var photoJob=null;
+function addPhotos(files){   // 처리가 끝나기 전에 업로드를 눌러도 기다렸다가 올림
+  var job=(photoJob||Promise.resolve()).then(function(){return addPhotosRun(files,tk,tc,td)}),tk=dKind,tc=cdCur,td=dDate;
+  var btn=$('#dAdd');btn.disabled=true;btn.textContent='사진 처리 중…';
+  photoJob=job=job.catch(function(){toast('사진을 처리하지 못했어요')}).then(function(){
+    if(photoJob===job){photoJob=null;btn.disabled=false;btn.textContent='사진 추가'}
+  });
+  return job;
+}
+async function addPhotosRun(files,tk,tc,td){
   if(!(await pOpen())){toast('이 브라우저에서는 사진을 저장할 수 없어요');return}
-  flushDiary();
-  var ids=[];
+  var ids=[],bad=0,full=0;
   for(var i=0;i<files.length;i++){
-    try{var b=await shrink(files[i]);var id=dDate+'-'+uid()+'.jpg';await pPut(id,{b:b,up:0});ids.push(id)}
-    catch(e){toast('사진을 처리하지 못했어요')}
+    try{
+      var b=await shrink(files[i]),id=td+'-'+uid()+'.jpg';
+      await pPut(id,{b:b,up:0});
+      var chk=await pGet(id);   // 실제로 저장됐는지 확인하고 나서 글에 붙임
+      if(chk&&chk.b)ids.push(id);else full++;
+    }catch(e){bad++}
   }
-  if(ids.length){
-    var cur=dGet(dDate);
-    dPut(dDate,{photos:((cur&&cur.photos)||[]).concat(ids)});
-    renderDiaryPhotos();
-  }
+  if(full)toast('사진 '+full+'장을 폰에 저장하지 못했어요. 저장 공간을 확인해 주세요');
+  else if(bad)toast('사진 '+bad+'장을 읽지 못했어요. 인터넷 연결이나 사진 형식을 확인해 주세요');
+  if(!ids.length)return;
+  var here=dKind===tk&&(tk==='couple'?cdCur===tc:dDate===td);   // 그 사이 다른 글로 옮겨 갔어도 원래 글에 붙임
+  if(here)flushDiary();
+  if(tk==='couple'){
+    var cur=cdById(tc),pt={photos:((cur&&cur.photos)||[]).concat(ids)};
+    if(!cur)pt.date=here?dDate:td;
+    cdSetById(tc,pt);
+  }else{var cu=dEntry(td);diarySet(td,{photos:((cu&&cu.photos)||[]).concat(ids)})}
+  if(here&&dMode==='edit'&&$('#diaryOv').classList.contains('open'))renderDiaryPhotos();
 }
 function blobB64(b){
   return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1]||'')};r.onerror=rej;r.readAsDataURL(b)});
@@ -2355,10 +2407,20 @@ function photoURL(id){
   return (c.api||'https://api.github.com')+'/repos/'+encodeURIComponent(c.owner)+'/'+encodeURIComponent(c.repo)+'/contents/photos/'+encodeURIComponent(id)+(c.branch?'?ref='+encodeURIComponent(c.branch):'');
 }
 var photoMiss={};
-var photoRunning=false;
+var photoRunning=false,photoAgain=false,photoWarned=false;
+async function putPhoto(url,opt){   // 다른 저장과 겹치면(409) 잠깐 쉬었다가 다시 올림
+  for(var i=0;;i++){
+    var r=await tfetch(url,opt,60000);
+    if((r.status!==409&&r.status<500)||i>=4){
+      if((r.status===401||r.status===403)&&!photoWarned){photoWarned=true;toast('사진을 올리지 못했어요: '+httpErr(r.status).message)}
+      return r;
+    }
+    await new Promise(function(f){setTimeout(f,600*(i+1)+Math.random()*400)});
+  }
+}
 function photoBg(){
-  if(photoRunning)return;photoRunning=true;
-  photoSync().then(function(ch){if(ch)refreshDiary()}).catch(function(){}).then(function(){photoRunning=false});
+  if(photoRunning){photoAgain=true;return}photoRunning=true;
+  photoSync().then(function(ch){if(ch)refreshDiary()}).catch(function(){}).then(function(){photoRunning=false;if(photoAgain){photoAgain=false;photoBg()}});
 }
 async function photoSync(){
   try{
@@ -2390,7 +2452,7 @@ async function photoSync(){
         if(v.up===0){   // 아직 못 올린 사진 올리기
           var body={message:'photo',content:await blobB64(v.b)};
           if(sync.cfg.branch)body.branch=sync.cfg.branch;
-          var r=await tfetch(photoURL(id),{method:'PUT',headers:hdrs({'Content-Type':'application/json'}),body:JSON.stringify(body)});
+          var r;try{r=await putPhoto(photoURL(id),{method:'PUT',headers:hdrs({'Content-Type':'application/json'}),body:JSON.stringify(body)})}catch(e){continue}   // 한 장이 실패해도 나머지는 계속
           if(r.ok||r.status===422){await pPut(id,{b:v.b,up:1})}
           else if(r.status===401||r.status===403)return changed;
         }
